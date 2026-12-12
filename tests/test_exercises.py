@@ -58,3 +58,41 @@ class ExerciseTests(unittest.TestCase):
             with self.subTest(score=score):
                 output = run_script("day_2/practice/exam_scores.py", 70, 70, score)
                 self.assertTrue(output.endswith(expected), output)
+
+
+class DayThreeTests(unittest.TestCase):
+    def test_numeric_types(self):
+        output = run_script("day_3/day_3_ex_1-3.py", 30, 1.75)
+        self.assertIn("30 <class 'int'> 1.75 <class 'float'> 2j <class 'complex'>", output)
+
+    def test_geometry(self):
+        output = run_script("day_3/day_3_ex_4-7.py", 3, 4, 3, 4, 5, 2.5, 4, 2)
+        self.assertIn("Triangle area: 6.0 Triangle perimeter: 12.0", output)
+        self.assertIn("Rectangle area: 10.0 Rectangle perimeter: 13.0", output)
+        self.assertIn("Circle area: 12.56 Circle circumference: 12.56", output)
+
+    def test_lines_and_quadratic_root(self):
+        output = run_script("day_3/day_3_ex_8-11.py", -3)
+        self.assertIn("Y intercept: -2 X intercept: 1 Slope: 2", output)
+        self.assertIn("Euclidean distance: 8.94 New slope: 2.0", output)
+        self.assertTrue(output.endswith("False Value of x: 0.0"), output)
+
+    def test_string_membership(self):
+        self.assertEqual(run_script("day_3/day_3_ex_12-14.py"), "False True True")
+
+    def test_conversions_and_parity(self):
+        for number, result in [(-3, "False"), (0, "True"), (4, "True")]:
+            with self.subTest(number=number):
+                output = run_script("day_3/day_3_ex_15-17.py", number)
+                self.assertIn("False 6 <class 'int'> 6.0 <class 'float'> 6.0 <class 'str'>", output)
+                self.assertTrue(output.endswith(f"integer: {result}"), output)
+
+    def test_integer_string_conversion_error(self):
+        output = run_script("day_3/day_3_ex_18-20.py")
+        self.assertIn("Exercise 18: True Exercise 19: False Exercise 20: ValueError", output)
+
+    def test_earnings_seconds_and_powers(self):
+        output = run_script("day_3/day_3_ex_21-23.py", 35, 12, 2)
+        self.assertIn("Weekly earnings: 420", output)
+        self.assertIn("Seconds lived: 63072000", output)
+        self.assertTrue(output.endswith("1 1 1 1 1 2 1 2 4 8 3 1 3 9 27 4 1 4 16 64 5 1 5 25 125"))
